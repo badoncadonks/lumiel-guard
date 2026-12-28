@@ -30,10 +30,7 @@ Lumiel Guard is local runtime security for AI agents: it checks tool calls in ho
 
 **Do not open a public GitHub issue or pull request for exploitable security vulnerabilities** (such as hook fail-open bugs, containment bypasses, HMAC/manifest forgery, parser DoS/SSRF/XXE, or secret/key leakage).
 
-Please report vulnerabilities privately using **GitHub Private Vulnerability Reporting**:
-
-1. Navigate to the `Security` tab of `badoncadonks/lumiel-guard`.
-2. Select **Report a vulnerability** to open a private Security Advisory.
+Report vulnerabilities in private by email to **hello@zaganaihub.com**, with "Lumiel Guard security" in the subject.
 
 Include in your report:
 - Affected version / commit hash and OS + Python version.

@@ -5,7 +5,7 @@ Bug reports, false positives and bypasses are the most useful contributions. A s
 ## Reports
 
 - **Security vulnerability** (a bypass of the containment, a leaked secret, a hook that lets a call through on error): report it in private, as described in [SECURITY.md](SECURITY.md).
-- **False positive, missed prose injection or other bug:** open an issue. Include the version, operating system, Python version, the command or text, and the result you expected.
+- **False positive, missed prose injection or other bug:** open an issue or write to hello@zaganaihub.com. Include the version, operating system, Python version, the command or text, and the result you expected.
 - Never include real keys, tokens or personal data.
 
 ## Run the tests
