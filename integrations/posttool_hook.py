@@ -222,7 +222,7 @@ def _is_proven_local(
         elif tool in _LOCAL_SEARCH_TOOLS:
             if not _search_is_local(tool, tool_input, raw_output, base, root, store, key):
                 return False
-        else:
+        elif not (tool == "todowrite" and event.get("own_plan") is True):  # set by agent_hook, never by the agent
             return False
         # Copies and excerpts of ledger-marked content stay untrusted wherever they were read from.
         # Below one 6-word shingle a match means nothing: every tool answers "ok" or "done".

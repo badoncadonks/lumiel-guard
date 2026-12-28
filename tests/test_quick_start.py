@@ -92,7 +92,9 @@ class TestQuickStart(unittest.TestCase):
         self.assertEqual(answer, 0, done.stderr)
         heavy = {"ssl", "http.client", "email.parser", "multiprocessing", "concurrent.futures", "subprocess", "tempfile", "dataclasses", "socketserver", "xml.etree.ElementTree",
                  "lumiel_guard.egress_proxy", "lumiel_guard.guard_daemon", "lumiel_guard.mcp_proxy"}
-        self.assertEqual(heavy & set(loaded), set())
+        # Python 3.10 on Linux loads subprocess with its own uuid module.
+        own = subprocess.run([sys.executable, "-I", "-c", "import json,sys,uuid;print(json.dumps(sorted(sys.modules)))"], capture_output=True, text=True, timeout=60, check=True)
+        self.assertEqual(heavy & set(loaded) - set(json.loads(own.stdout)), set())
 
     def test_findings_still_work_as_frozen_dataclasses(self) -> None:
         import copy

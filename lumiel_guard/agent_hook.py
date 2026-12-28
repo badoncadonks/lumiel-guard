@@ -41,6 +41,8 @@ _TOOLS = {
 # Antigravity's own names for starting a helper and for messages between helpers. They go through this hook as well, and
 # what they return still counts as outside content. A tool of the same name on a server arrives through call_mcp_tool.
 _ANTIGRAVITY_HELPERS = {"invoke_subagent": "Task", "send_message": "Task"}
+# Its own plan, and the line that says what it is doing. They reach no file and no network, so the answer is local.
+_ANTIGRAVITY_PLAN = {"update_steps", "update_focus"}
 _KEYS = {
     "commandline": "command", "cmd": "command", "script": "command",
     "absolutepath": "file_path", "absolute_path": "file_path", "filepath": "file_path", "targetfile": "file_path",
@@ -172,6 +174,8 @@ def normalize(agent: str, raw: dict[str, Any]) -> list[dict[str, Any]]:
     tool = name if agent == "claude" else _TOOLS.get(name.lower(), name)
     if agent == "antigravity":
         tool = _ANTIGRAVITY_HELPERS.get(name, tool)
+        if name in _ANTIGRAVITY_PLAN:
+            tool, base["own_plan"] = "TodoWrite", True
     if tool == "Bash":
         if agent == "claude" and "command" in args and not isinstance(args["command"], str):
             raise ValueError("the command is not text")

@@ -469,6 +469,16 @@ def _extract_shell_candidate_paths(cmd: str) -> list[Path]:
     return out
 
 
+def _candidate_path(cand: str | Path) -> str:
+    """The real path of a word taken from a call. A word longer than any Windows path names no file."""
+    try:
+        return _canonical_path(cand)
+    except ValueError:  # raised by Python before 3.11
+        if os.name != "nt" or len(str(cand)) < 32_000:
+            raise
+        return os.path.normcase(os.path.normpath(str(cand))).replace("\\", "/")
+
+
 def _inspect_protected_lumiel_shell_targets(
     cmd: str,
     *,
@@ -549,7 +559,7 @@ def _inspect_protected_lumiel_shell_targets(
 
     for cand in _extract_shell_candidate_paths(cmd):
         cand_name_low = cand.name.lower()
-        cand_canon = _canonical_path(cand)
+        cand_canon = _candidate_path(cand)
         cand_real_name_low = Path(cand_canon).name.lower()
 
         if canon_state and (
@@ -626,7 +636,7 @@ def _inspect_shell_trust(
     checked_canons: set[str] = set()
     for cand in candidates:
         cand_name_low = cand.name.lower()
-        cand_canon = _canonical_path(cand)
+        cand_canon = _candidate_path(cand)
         if cand_canon in checked_canons:
             continue
 
@@ -1006,7 +1016,7 @@ def check_tool_event(event: Any) -> tuple[int, str]:
                     cand_s = str(cand)
                     if is_url_path(cand_s):
                         continue
-                    cp = _canonical_path(cand_s)
+                    cp = _candidate_path(cand_s)
                     if canon_state_guard and is_project_state_file(cp, canon_state_guard):
                         return _freeze_and_block(
                             "session_state_tamper_or_leak",
@@ -1050,7 +1060,7 @@ def check_tool_event(event: Any) -> tuple[int, str]:
                     continue
                 norm_info = normalize_cross_os_path(line_val)
                 po = Path(norm_info["normalized"] or line_val)
-                cp = _canonical_path(line_val)
+                cp = _candidate_path(line_val)
                 real_po = Path(cp) if cp else po
                 if canon_state_guard and is_project_state_file(cp, canon_state_guard):
                     return _freeze_and_block(
@@ -1251,7 +1261,7 @@ def check_tool_event(event: Any) -> tuple[int, str]:
             canon_man_chk = _canonical_path(resolve_manifest_path(trust_manifest))
             for pval in all_paths:
                 po = Path(pval)
-                cp = _canonical_path(po)
+                cp = _candidate_path(po)
                 if cp == canon_key_chk:
                     return _freeze_and_block("trust_signing_key_access", f"Lumiel Guard BLOCKED tool access to local HMAC signing key '{po.name}'.")
                 if cp == canon_man_chk and is_mut_call:

@@ -151,7 +151,7 @@ Other known limits:
 
 ## Tests
 
-`1056` unit tests on Windows and Linux, and 21 for the Chrome extension.
+`1058` unit tests on Windows and Linux, and 21 for the Chrome extension.
 
 ```bash
 LUMIEL_DESKTOP_ALERT=0 python -m unittest discover -s tests -p "test_*.py"

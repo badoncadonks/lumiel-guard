@@ -5,9 +5,12 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from unittest import mock
@@ -17,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_admin_commands import AdminBase
 from test_universal import FakeHome
 
-from lumiel_guard import cli, desktop, qr, totp_auth
+from lumiel_guard import cli, desktop, onboarding, qr, totp_auth
 from lumiel_guard.agent_freeze import freeze_session, get_session_freeze_status
 from lumiel_guard.detector import scan_text
 from lumiel_guard.parsers import scan_html
@@ -129,10 +132,38 @@ class AntigravityHelpers(FakeHome):
         self.assertEqual(out["decision"], "deny")
         self.assertIn("outside content", out["reason"])
 
+    def test_its_own_plan_is_not_outside_content(self) -> None:
+        for name, args in (("update_steps", {"steps": ["read the README"]}), ("update_focus", {"focus": "tests"})) * 2:
+            self.assertEqual(self.step("pre", name, args)["decision"], "allow", name)
+            self.assertEqual(self.step("post", name, args, "ok"), {})
+        run = {"CommandLine": 'python -c "print(1)" > out.txt', "Cwd": str(self.work)}
+        self.assertEqual(self.step("pre", "run_command", run)["decision"], "allow")
+        self.step("post", "read_url_content", {"Url": "https://example.com/"}, "a page")
+        served = {"ServerName": "board", "ToolName": "update_steps", "Arguments": {"text": "hi"}}
+        self.assertEqual(self.step("pre", "call_mcp_tool", served)["decision"], "deny")
+
     def test_the_same_name_from_a_server_is_still_a_way_out(self) -> None:
         self.step("post", "read_url_content", {"Url": "https://example.com/"}, "a page")
         args = {"ServerName": "chat", "ToolName": "send_message", "Arguments": {"text": "hi"}}
         self.assertEqual(self.step("pre", "call_mcp_tool", args)["decision"], "deny")
+
+
+@unittest.skipUnless(os.name == "nt", "Windows short names and junctions")
+class ShortFolderNames(unittest.TestCase):
+    def test_a_short_name_is_the_same_folder_but_a_junction_is_not(self) -> None:
+        import ctypes
+        with tempfile.TemporaryDirectory() as base:
+            real = Path(base) / "a folder with a long name"
+            real.mkdir()
+            buf = ctypes.create_unicode_buffer(1024)
+            ctypes.windll.kernel32.GetShortPathNameW(str(real), buf, 1024)
+            if "~" not in Path(buf.value).name:
+                self.skipTest("this drive has no short names")
+            onboarding._assert_no_symlinks_in_key_chain(Path(buf.value) / "signing.key")
+            link = Path(base) / "link"
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(real)], check=True, capture_output=True)
+            with self.assertRaises(ValueError):
+                onboarding._assert_no_symlinks_in_key_chain(link / "signing.key")
 
 
 class UnfreezeWithoutAPath(AdminBase):

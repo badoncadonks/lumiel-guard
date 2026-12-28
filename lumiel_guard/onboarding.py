@@ -29,6 +29,7 @@ from . import quick_re as re
 from .agent_freeze import get_session_freeze_status
 from .containment import load_provenance_store
 from .late import late
+from .path_norm import try_get_long_path_name
 from .trust_signing import (
     TRUSTED_SIGNED,
     generate_signing_key,
@@ -678,7 +679,8 @@ def _assert_no_symlinks_in_key_chain(kp: Path) -> None:
         cur = cur.parent
     if deepest_existing_parent is not None:
         real_parent = os.path.normcase(os.path.realpath(str(deepest_existing_parent)))
-        abs_parent = os.path.normcase(os.path.abspath(str(deepest_existing_parent)))
+        # RUNNER~1 is a second name of the same folder, not a link. Only names are expanded here: a junction still differs.
+        abs_parent = os.path.normcase(try_get_long_path_name(os.path.abspath(str(deepest_existing_parent))))
         if real_parent != abs_parent:
             raise ValueError(
                 f"Signing key ancestor directory resolves through a symlink or junction: {deepest_existing_parent}"

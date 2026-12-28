@@ -37,6 +37,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) | Versioning: [
 - Many false positives: installer lines in READMEs, commit messages about dangerous commands, `.env.example`, public keys, badges, and translations in non-Latin scripts.
 - A document with the usual advice not to tell a user whether an email or account exists no longer freezes the session.
 - Antigravity could start one helper (`invoke_subagent`) and then no more. Helpers can now run side by side; sending data out stays blocked.
+- The plan that Antigravity keeps for itself (`update_steps`, `update_focus`) no longer counts as outside content. It blocked every command after the first step.
+- `lumiel-guard init` works on Windows when a folder is given by its short name (`RUNNER~1`). Python 3.10 on Windows no longer blocks a command with a very long word.
 - `lumiel-guard unfreeze` without a path finds the frozen project after `protect` too, and asks when there is more than one.
 - With `protect`, a change of style in a file of the project is a note and no longer freezes the session. It did so for about one ordinary file in fifteen. Web pages, cloned files and `init` are treated as before.
 - Setting up an authenticator shows a QR code, and says so when the clock of the computer is wrong.
