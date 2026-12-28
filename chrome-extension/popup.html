@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lumiel Guard</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; width: 360px; margin: 0; padding: 14px; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .ALLOW { background: #064e3b; color: #6ee7b7; }
+    .WARN { background: #78350f; color: #fcd34d; }
+    .BLOCK { background: #7f1d1d; color: #fca5a5; }
+    .item { background: #1e293b; border-radius: 6px; padding: 8px; margin-bottom: 6px; font-size: 12px; }
+    .meta { color: #94a3b8; font-size: 11px; margin-bottom: 3px; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 7px 10px; font-size: 12px; cursor: pointer; margin-right: 6px; }
+    button.sec { background: #334155; }
+  </style>
+</head>
+<body>
+  <h1>Lumiel Guard</h1>
+  <div id="badge" class="badge ALLOW">SCANNING...</div>
+  <div id="list"></div>
+  <div style="margin-top:10px;">
+    <button id="copy-btn">Copy Sanitized Text</button>
+    <button id="rescan-btn" class="sec">Rescan</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

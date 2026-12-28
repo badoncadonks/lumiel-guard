@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "architecture": "mmbert_small_sequence_classifier",
+  "base_model": "jhu-clsp/mmBERT-small",
+  "license": "MIT",
+  "expected_onnx_filename": "lumiel_mmbert_cycle7_lossless.onnx",
+  "expected_tokenizer_filename": "lumiel_mmbert_tokenizer.json",
+  "max_length": 384,
+  "chunk_chars": 280,
+  "chunk_stride": 180,
+  "max_chunks": 64,
+  "aggregator": "lse",
+  "aggregator_param": 1.5,
+  "temperature": 0.832963,
+  "threshold_scaled_logit": 2.684742,
+  "max_model_bytes": 262144000,
+  "max_tokenizer_bytes": 67108864,
+  "onnx_sha256": "e459a498cedf64aef0c861179892268ece992807f3f9cade423b0a54fb7fa750",
+  "vocab_sha256": "a56222e2cfd6b85624353a445343c2ecdce41b92992aed8c1e03a4d570159af9"
+}

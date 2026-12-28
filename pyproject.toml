@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumiel-guard"
+version = "1.1.0"
+description = "Zero-dependency local runtime security and session containment for AI agents: Claude Code, Cursor, MCP and Chrome. AGPL-3.0, commercial license available."
+authors = [{ name = "badoncadonks" }]
+readme = "README.md"
+license = "AGPL-3.0-only OR LicenseRef-Lumiel-Commercial"
+license-files = ["LICENSE", "COMMERCIAL_LICENSE.md", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["prompt-injection", "llm-security", "agent-security", "containment", "mcp", "pdf", "email", "html"]
+# No "License ::" classifier: PEP 639 deprecates them and setuptools rejects them next to a license expression.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/badoncadonks/lumiel-guard"
+Issues = "https://github.com/badoncadonks/lumiel-guard/issues"
+Changelog = "https://github.com/badoncadonks/lumiel-guard/blob/main/CHANGELOG.md"
+Security = "https://github.com/badoncadonks/lumiel-guard/blob/main/SECURITY.md"
+"Commercial License" = "https://github.com/badoncadonks/lumiel-guard/blob/main/COMMERCIAL_LICENSE.md"
+
+[project.optional-dependencies]
+ml = ["onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=1.24"]
+ocr = ["pillow>=10.0"]
+
+[project.scripts]
+lumiel-guard = "lumiel_guard.cli:main"
+lumiel-guard-mcp = "lumiel_guard.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["lumiel_guard*", "integrations*"]
+
+[tool.setuptools.package-data]
+lumiel_guard = ["*.json", "*.ico"]
+integrations = ["*.json", "*.md"]

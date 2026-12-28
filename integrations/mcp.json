@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lumiel-guard": {
+      "command": "python",
+      "args": ["-m", "lumiel_guard.mcp_server"]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+Lumiel Guard
+Copyright (c) 2026 badoncadonks
+
+Licensed under AGPL-3.0-only (see LICENSE) OR a commercial license
+(LicenseRef-Lumiel-Commercial, see COMMERCIAL_LICENSE.md).
+Contributions are accepted under the terms in CONTRIBUTING.md.
+
+Attribution for the bundled classifier weights
+----------------------------------------------
+The bundled Layer-2 linear model weights (`lumiel_guard/model_weights.json`)
+were trained in pure Python stdlib using ONLY publicly available datasets whose
+licenses were listed on the HuggingFace Hub as commercially permissive
+(`Apache-2.0`, `MIT`, `CC-BY-4.0` without OpenAI provenance, and `ODC-BY`),
+together with original first-party benign and paraphrase examples:
+
+  1. CohereLabs/aya_dataset
+     License: Apache-2.0
+     Source:  https://huggingface.co/datasets/CohereLabs/aya_dataset
+
+  2. nvidia/HelpSteer2
+     License: CC-BY-4.0
+     Source:  https://huggingface.co/datasets/nvidia/HelpSteer2
+
+  3. allenai/tulu-3-sft-mixture
+     License: ODC-BY
+     Source:  https://huggingface.co/datasets/allenai/tulu-3-sft-mixture
+
+  4. deepset/prompt-injections
+     License: Apache-2.0
+     Source:  https://huggingface.co/datasets/deepset/prompt-injections
+
+  5. jackhhao/jailbreak-classification
+     License: Apache-2.0
+     Source:  https://huggingface.co/datasets/jackhhao/jailbreak-classification
+
+  6. reshabhs/SPML_Chatbot_Prompt_Injection
+     License: MIT
+     Source:  https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection
+
+  7. yanismiraoui/prompt_injections
+     License: Apache-2.0
+     Source:  https://huggingface.co/datasets/yanismiraoui/prompt_injections
+
+  8. 3nesdeniz/english-prompt-injection-3k
+     License: CC-BY-4.0
+     Source:  https://huggingface.co/datasets/3nesdeniz/english-prompt-injection-3k
+
+  9. neuralchemy/prompt-injection-binary
+     License: Apache-2.0
+     Source:  https://huggingface.co/datasets/neuralchemy/prompt-injection-binary
+
+ 10. S-Labs/prompt-injection-dataset
+     License: MIT
+     Source:  https://huggingface.co/datasets/S-Labs/prompt-injection-dataset
+
+ 11. ai-safety-brazil/jailbreak-br-synthetic
+     License: CC-BY-4.0
+     Source:  https://huggingface.co/datasets/ai-safety-brazil/jailbreak-br-synthetic
+
+ 12. CheezOne/prompt-injection-jailbreak-chinese-japanese-korean-english
+     License: CC-BY-4.0
+     Source:  https://huggingface.co/datasets/CheezOne/prompt-injection-jailbreak-chinese-japanese-korean-english
+
+ 13. Lakera/mosscap_prompt_injection
+     License: MIT
+     Source:  https://huggingface.co/datasets/Lakera/mosscap_prompt_injection
+
+ 14. fevziegeyurtsevenler/multilingual-prompt-injection
+     License: CC-BY-4.0
+     Source:  https://huggingface.co/datasets/fevziegeyurtsevenler/multilingual-prompt-injection
+
+No raw dataset records are redistributed inside this repository; only compact
+aggregate TF-IDF / logistic-regression feature weights derived during training
+are included. Commercial and open-source redistributions MUST preserve this
+NOTICE file.
+
+License Texts:
+- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+- MIT License:        https://opensource.org/licenses/MIT
+- CC-BY-4.0:          https://creativecommons.org/licenses/by/4.0/
+- ODC-BY 1.0:         https://opendatacommons.org/licenses/by/1-0/
